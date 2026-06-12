@@ -329,7 +329,11 @@ sendButton.addEventListener("click", function (event) {
   if (files.length > 0) {
     dataChannelSend({
       type: "start",
-      data: files[0]
+      data: {
+        name: files[0].name,
+        size: files[0].size,
+        type: files[0].type
+      }
     });
 
     sendFile(files[0]);
